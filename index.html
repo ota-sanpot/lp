@@ -246,6 +246,75 @@
         }
         .case-more > summary::-webkit-details-marker { display: none; }
         .case-more[open] .case-more-icon { transform: rotate(45deg); }
+
+        /* Webメディア掲載（クラスは wm- で始めて既存と衝突させない） */
+        .wm-phone {
+            --pw: 100px;
+            width: var(--pw);
+            aspect-ratio: 920 / 2000;
+            padding: calc(var(--pw) * 0.028);
+            border-radius: calc(var(--pw) * 0.135);
+            background: #14100B;
+            box-shadow: 0 0 0 1px rgba(184, 147, 90, 0.45), 0 18px 32px rgba(0, 0, 0, 0.45);
+            flex-shrink: 0;
+        }
+        .wm-phone img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: calc(var(--pw) * 0.107);
+        }
+        @media (min-width: 768px)  { .wm-phone { --pw: 118px; } }
+        @media (min-width: 1024px) { .wm-phone { --pw: 136px; } }
+        /* 記事画面のイメージ（ブラウザ枠） */
+        .wm-browser {
+            background: #FFFDF8;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px rgba(184, 147, 90, 0.35), 0 18px 36px rgba(44, 36, 22, 0.14);
+        }
+        .wm-browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 10px;
+            background: #F0E8D8;
+            border-bottom: 1px solid rgba(184, 147, 90, 0.25);
+        }
+        .wm-browser-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(139, 115, 85, 0.35); display: block; }
+        .wm-browser-url {
+            margin-left: 8px;
+            flex: 1;
+            font-size: 10px;
+            letter-spacing: .05em;
+            color: #8B7355;
+            background: #FAF7F0;
+            border-radius: 999px;
+            padding: 2px 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .wm-line { height: 6px; border-radius: 3px; background: rgba(139, 115, 85, 0.18); }
+        .wm-h { font-size: 10px; letter-spacing: .12em; color: #2C2416; border-left: 2px solid #B8935A; padding-left: 6px; line-height: 1.3; }
+        .wm-info { font-size: 10px; color: #6B5A4E; border-top: 1px solid rgba(184, 147, 90, 0.25); }
+        .wm-info div { display: flex; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(184, 147, 90, 0.25); }
+        .wm-info dt { color: #B8935A; width: 4.5em; flex-shrink: 0; letter-spacing: .1em; }
+        .wm-info dd { flex: 1; display: flex; align-items: center; }
+        /* 認知→興味→理解の流れ */
+        .wm-journey li { position: relative; }
+        @media (min-width: 768px) {
+            .wm-journey li + li::before {
+                content: '';
+                position: absolute;
+                top: 1.05rem;
+                right: calc(50% + 1.6rem);
+                width: calc(100% - 3.2rem);
+                height: 1px;
+                background: rgba(184, 147, 90, 0.45);
+            }
+        }
     </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJZ89HJLYR"></script>
@@ -752,12 +821,113 @@
             <!-- Card 03 -->
             <div class="bg-base rounded-lg p-5 md:p-8 reveal-element" style="border-top: 3px solid #B8935A; transition-delay: 0.2s;">
                 <span class="text-3xl md:text-5xl font-semibold text-secondary/30 block leading-none mb-1 md:mb-4">03</span>
-                <h3 class="text-[1rem] md:text-xl font-semibold mb-2 md:mb-4 text-primary">複数のメディアへの投稿</h3>
+                <h3 class="text-[1rem] md:text-xl font-semibold mb-2 md:mb-4 text-primary">SNSとWebの両面で発信</h3>
                 <p class="text-sm leading-loose" style="color:#6B5A4E">
-                    Instagram、TikTok、YouTubeショート、大田区サンポットWebメディア等複数媒体へ投稿可能です。
+                    Instagram・TikTok・YouTubeショートに加え、大田区サンポットのWebメディアにも紹介記事を掲載。動画で知ってもらい、記事で深く知ってもらえます。
                 </p>
+                <a href="#web-media" class="inline-flex items-center gap-2 mt-3 text-xs tracking-widest text-secondary hover:opacity-70 transition">Webメディア掲載について<i class="fas fa-arrow-down text-[10px]"></i></a>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- Web Media Section（独自Webメディアへの紹介記事掲載）
+     SNS＝知ってもらう入口、Web記事＝検索から見つかり・深く知ってもらう場所、という役割の違いを伝える。
+     AI検索での掲載・推薦や検索順位を約束する表現は入れないこと -->
+<section id="web-media" class="py-24 md:py-40 relative washi-texture">
+    <div class="container mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 md:mb-20 reveal-element">
+            <span class="text-secondary tracking-widest text-xs font-semibold block mb-4">SNS &times; WEB MEDIA</span>
+            <h2 class="text-2xl md:text-5xl font-semibold mb-6 leading-relaxed">
+                SNSで広げる。<span class="text-secondary">Webに残す。</span>
+            </h2>
+            <p class="text-[1rem] md:text-xl text-primary mb-6">お店の魅力を、もっと多くの人へ。</p>
+            <p class="text-text text-sm leading-loose max-w-xl mx-auto">
+                一度のSNS投稿だけで終わらない。<br class="hidden md:inline">独自Webメディアへの掲載で、検索からもお店を知ってもらうきっかけを作ります。
+            </p>
+        </div>
+
+        <!-- SNSとWebの役割の違い -->
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 reveal-element">
+            <!-- SNS -->
+            <div class="bg-primary rounded-lg p-6 md:p-8 flex gap-5 md:gap-7 items-center">
+                <div class="wm-phone">
+                    <img src="images/hero-reel-2.jpg" alt="大田区サンポットのリール投稿の例" width="600" height="1304" loading="lazy">
+                </div>
+                <div>
+                    <p class="text-secondary text-xs tracking-widest mb-2">SNS｜ショート動画</p>
+                    <h3 class="text-[1rem] md:text-lg font-semibold mb-3 text-white leading-relaxed">「行ってみたい」の<br class="hidden lg:inline">きっかけを作る</h3>
+                    <p class="text-white/60 text-sm leading-loose">料理の湯気や店内の空気感を映像で届け、地域のユーザーにお店を知ってもらう入口に。</p>
+                </div>
+            </div>
+            <!-- Web -->
+            <div class="bg-surface rounded-lg p-6 md:p-8 flex flex-col sm:flex-row gap-5 md:gap-7 sm:items-center">
+                <!-- 記事画面のイメージ -->
+                <div class="wm-browser w-full max-w-[280px] mx-auto sm:mx-0 sm:max-w-none sm:w-[48%] flex-shrink-0" aria-hidden="true">
+                    <div class="wm-browser-bar"><i></i><i></i><i></i><span class="wm-browser-url">ota-sanpot.com</span></div>
+                    <div class="p-3">
+                        <p class="text-[9px] tracking-widest text-secondary mb-1">蒲田｜店舗紹介</p>
+                        <p class="text-[11px] font-semibold text-primary leading-snug mb-2">こだわりの一皿と空間で迎える、蒲田のダイニング</p>
+                        <img src="images/cases/case-01.jpg" alt="" class="w-full aspect-[16/9] object-cover rounded-sm mb-2" width="1200" height="900" loading="lazy">
+                        <p class="wm-h mb-1.5">看板メニュー</p>
+                        <div class="wm-line w-full mb-1"></div>
+                        <div class="wm-line w-4/5 mb-2"></div>
+                        <p class="wm-h mb-1.5">お店のこだわり</p>
+                        <div class="wm-line w-11/12 mb-2"></div>
+                        <dl class="wm-info">
+                            <div><dt>店名</dt><dd><span class="wm-line w-3/5"></span></dd></div>
+                            <div><dt>所在地</dt><dd><span class="wm-line w-4/5"></span></dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-secondary text-xs tracking-widest mb-2">WEB｜紹介記事</p>
+                    <h3 class="text-[1rem] md:text-lg font-semibold mb-3 text-primary leading-relaxed">お店のことを<br class="hidden lg:inline">深く知ってもらう</h3>
+                    <p class="text-text text-sm leading-loose">特徴やこだわりを記事にまとめ、Google検索などからも情報に触れてもらえる接点に。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 認知→興味→理解（複数の接点で伝える） -->
+        <ol class="wm-journey max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-4 mt-14 md:mt-20 reveal-element" style="transition-delay: 0.1s;">
+            <li class="flex md:flex-col items-center md:text-center gap-4 md:gap-3">
+                <span class="w-[2.1rem] h-[2.1rem] rounded-full border border-secondary text-secondary text-xs flex items-center justify-center flex-shrink-0 bg-base">知る</span>
+                <p class="text-sm leading-relaxed text-text"><span class="block text-primary font-semibold mb-0.5">SNSで見かける</span>ショート動画でお店に出会う</p>
+            </li>
+            <li class="flex md:flex-col items-center md:text-center gap-4 md:gap-3">
+                <span class="w-[2.1rem] h-[2.1rem] rounded-full border border-secondary text-secondary text-xs flex items-center justify-center flex-shrink-0 bg-base">探す</span>
+                <p class="text-sm leading-relaxed text-text"><span class="block text-primary font-semibold mb-0.5">検索で見つかる</span>料理名や店名で調べた人にも</p>
+            </li>
+            <li class="flex md:flex-col items-center md:text-center gap-4 md:gap-3">
+                <span class="w-[2.1rem] h-[2.1rem] rounded-full border border-secondary text-secondary text-xs flex items-center justify-center flex-shrink-0 bg-base">読む</span>
+                <p class="text-sm leading-relaxed text-text"><span class="block text-primary font-semibold mb-0.5">記事で理解が深まる</span>こだわりや想いまで伝わる</p>
+            </li>
+            <li class="flex md:flex-col items-center md:text-center gap-4 md:gap-3">
+                <span class="w-[2.1rem] h-[2.1rem] rounded-full bg-secondary text-primary text-xs flex items-center justify-center flex-shrink-0">来店</span>
+                <p class="text-sm leading-relaxed text-text"><span class="block text-primary font-semibold mb-0.5">「行こう」が決まる</span>複数の接点が来店の後押しに</p>
+            </li>
+        </ol>
+
+        <!-- Web掲載ならではの3つの価値 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto mt-16 md:mt-24">
+            <div class="border border-secondary/30 rounded-lg p-6 md:p-8 reveal-element">
+                <p class="text-secondary text-xs tracking-widest mb-3">POINT 01</p>
+                <h3 class="text-[1rem] md:text-lg xl:text-xl font-semibold mb-3 md:mb-4 text-primary leading-relaxed">Google検索からの認知機会</h3>
+                <p class="text-sm leading-loose text-text">SNSを普段使わない人や、料理名・エリア・店名でGoogle検索している人にも、お店を知ってもらう接点を作ります。店名・所在地・看板メニュー・特徴まで、SNS投稿だけでは伝えきれない情報をWeb上に残せます。</p>
+            </div>
+            <div class="border border-secondary/30 rounded-lg p-6 md:p-8 reveal-element" style="transition-delay: 0.1s;">
+                <p class="text-secondary text-xs tracking-widest mb-3">POINT 02</p>
+                <h3 class="text-[1rem] md:text-lg xl:text-xl font-semibold mb-3 md:mb-4 text-primary leading-relaxed">AI検索時代を見据えた情報発信</h3>
+                <p class="text-sm leading-loose text-text">ChatGPTやGeminiなど、AIで調べものをする人が増えています。お店の情報を整理した記事をWeb上に置くことで、AIが参照しうる情報源が増え、AI検索を含めてお店の情報に触れてもらう機会を広げます。</p>
+            </div>
+            <div class="border border-secondary/30 rounded-lg p-6 md:p-8 reveal-element" style="transition-delay: 0.2s;">
+                <p class="text-secondary text-xs tracking-widest mb-3">POINT 03</p>
+                <h3 class="text-[1rem] md:text-lg xl:text-xl font-semibold mb-3 md:mb-4 text-primary leading-relaxed">Web記事による店舗ブランディング</h3>
+                <p class="text-sm leading-loose text-text">コンセプト、料理へのこだわり、店内の雰囲気、オーナーの想いを記事で丁寧に紹介。第三者の地域メディアに取り上げられることで、お店の魅力を客観的に伝えられます。SNSで興味を持った人が、記事でさらに理解を深める流れも生まれます。</p>
+            </div>
+        </div>
+
+        <p class="text-center text-[11px] text-muted leading-relaxed mt-10 reveal-element">※ Google検索・AI検索での表示や順位をお約束するものではありません。</p>
     </div>
 </section>
 
